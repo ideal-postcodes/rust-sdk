@@ -1,0 +1,36 @@
+[package]
+name = "ideal-postcodes"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.85"
+license-file = "LICENSE"
+description = "Ideal Postcodes API client: UK postcode and address lookup, address autocomplete, address cleansing, email and phone validation"
+homepage = "https://ideal-postcodes.co.uk"
+documentation = "https://docs.rs/ideal-postcodes"
+repository = "https://github.com/ideal-postcodes/rust-sdk"
+readme = "README.md"
+keywords = ["postcode", "address", "uk", "geocoding", "api"]
+categories = ["api-bindings", "web-programming::http-client"]
+include = ["/src", "/build.rs", "/README.md", "/LICENSE"]
+
+[features]
+default = ["rustls"]
+rustls = ["reqwest/rustls"]
+rustls-no-provider = ["reqwest/rustls-no-provider"]
+native-tls = ["reqwest/native-tls"]
+blocking = ["reqwest/blocking"]
+# Private: lets the crate's own tests point the examples at a local mock.
+__test = []
+
+[dependencies]
+reqwest = { version = "0.13.5", default-features = false, features = ["charset", "http2", "system-proxy"] }
+serde = "1.0.229"
+serde_json = "1.0.154"
+
+[dev-dependencies]
+tokio = { version = "1.54.1", features = ["macros", "rt-multi-thread"] }
+# 0.6.5 uses let chains (Rust 1.88) without raising its rust-version.
+wiremock = "=0.6.4"
+
+[package.metadata.docs.rs]
+all-features = true
