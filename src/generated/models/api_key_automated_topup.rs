@@ -1,6 +1,6 @@
 // Generated from the OpenAPI spec. Do not edit.
 
-/// Automated topup status
+/// Automated top-up status
 #[derive(Debug, Clone, Default, PartialEq)]
 #[non_exhaustive]
 pub struct ApiKeyAutomatedTopup {

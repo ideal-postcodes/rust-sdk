@@ -20,7 +20,7 @@ pub struct Licensee {
     ///
     /// Always sent by the API.
     pub created_at: Option<String>,
-    /// Licensee individual or organisation name
+    /// Licensee individual or company name
     ///
     /// Always sent by the API.
     pub name: Option<String>,

@@ -28,12 +28,12 @@ pub struct Address {
     ///
     /// Always sent by the API.
     pub dataset: Option<super::Dataset>,
-    /// 3 letter country code (ISO 3166-1)
+    /// 3-letter country code (ISO 3166-1)
     ///
     ///
     /// Always sent by the API.
     pub country_iso: Option<super::CountryIso>,
-    /// 2 letter country code (ISO 3166-1)
+    /// 2-letter country code (ISO 3166-1)
     ///
     ///
     /// Always sent by the API.
@@ -43,7 +43,7 @@ pub struct Address {
     ///
     /// Always sent by the API.
     pub country: Option<super::Country>,
-    /// Language represented by 2 letter ISO Code (639-1)
+    /// Language represented by 2-letter ISO Code (639-1)
     ///
     ///
     /// Always sent by the API.
@@ -76,7 +76,7 @@ pub struct Address {
     ///
     /// Always sent by the API.
     pub county_code: Option<String>,
-    /// UPRN stands for Unique Property Reference Number and is maintained by the Ordnance Survey (OS). Local governments in the UK have allocated a unique number for each land or property.
+    /// UPRN stands for Unique Property Reference Number and is maintained by the Ordnance Survey (OS). Local governments in the UK have allocated a unique number for each piece of land or property.
     ///
     /// Up to 12 digits in length.
     ///
@@ -84,7 +84,7 @@ pub struct Address {
     ///
     /// May not be available for a small number of Great Britain addresses due to longer update cycles for Ordnance Survey's AddressBase datasets. Returns empty string "" in these instances, as it does for addresses outside the UK.
     ///
-    /// Although UPRN takes an integer format, we encode and transmit this data as strings. As a 12-digit number, the UPRN can exceed the maximum safe integer `Number.MAX_SAFE_INTEGER` in most browsers causing this datapoint to be corrupted.
+    /// Although UPRN takes an integer format, we encode and transmit this data as strings. As a 12-digit number, the UPRN can exceed the maximum safe integer `Number.MAX_SAFE_INTEGER` in most browsers causing this data point to be corrupted.
     ///
     /// Take special care when storing UPRN. As a 12-digit identifier, you will need 64 bits to encode every possible UPRN value. This means applications like Excel will corrupt cells containing UPRN values.
     ///
@@ -229,7 +229,7 @@ pub struct Address {
     pub latitude: Option<crate::StringOrNumber>,
     /// Eastings reference using the [Ordnance Survey National Grid reference system](https://en.wikipedia.org/wiki/Ordnance_Survey_National_Grid).
     ///
-    /// Northern Ireland Eastings uses the [Irish Grid Reference System](https://en.wikipedia.org/wiki/Irish_grid_reference_system).
+    /// Northern Ireland Eastings use the [Irish Grid Reference System](https://en.wikipedia.org/wiki/Irish_grid_reference_system).
     ///
     /// Metres from origin. E.g. `550458`
     ///
@@ -239,7 +239,7 @@ pub struct Address {
     pub eastings: Option<crate::StringOrNumber>,
     /// Northings reference using the [Ordnance Survey National Grid reference system](https://en.wikipedia.org/wiki/Ordnance_Survey_National_Grid).
     ///
-    /// Northern Ireland Northings uses the [Irish Grid Reference System](https://en.wikipedia.org/wiki/Irish_grid_reference_system).
+    /// Northern Ireland Northings use the [Irish Grid Reference System](https://en.wikipedia.org/wiki/Irish_grid_reference_system).
     ///
     /// Metres from origin. E.g. `180458`
     ///

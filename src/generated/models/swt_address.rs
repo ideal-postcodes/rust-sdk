@@ -21,21 +21,21 @@ pub struct SwtAddress {
     ///
     /// Always sent by the API.
     pub country: Option<super::Country>,
-    /// 3 letter country code (ISO 3166-1)
+    /// 3-letter country code (ISO 3166-1)
     ///
     ///
     /// Sent values: `"CHE"`, `"LIE"`.
     ///
     /// Always sent by the API.
     pub country_iso: Option<super::CountryIso>,
-    /// 2 letter country code (ISO 3166-1)
+    /// 2-letter country code (ISO 3166-1)
     ///
     ///
     /// Sent values: `"CH"`, `"LI"`.
     ///
     /// Always sent by the API.
     pub country_iso_2: Option<super::CountryIso2>,
-    /// Language represented by 2 letter ISO Code (639-1)
+    /// Language represented by 2-letter ISO Code (639-1)
     ///
     ///
     /// Sent values: `"de"`, `"fr"`, `"it"`, `"rm"`.

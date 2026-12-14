@@ -4,7 +4,7 @@
 ///
 /// Every attribute is always present. The API returns fields with no value as an empty string `""`.
 ///
-/// The API returns attributes sourced from a one-to-many table (address aliases, site geocodes, locality aliases, street locality aliases) as a single comma separated string, with one element per related record. Related lists share an ordering, so the nth element of each describes the same record.
+/// The API returns attributes sourced from a one-to-many table (address aliases, site geocodes, locality aliases, street locality aliases) as a single comma-separated string, with one element per related record. Related lists share an ordering, so the nth element of each describes the same record.
 #[derive(Debug, Clone, Default, PartialEq)]
 #[non_exhaustive]
 pub struct GnafAddress {
@@ -21,14 +21,14 @@ pub struct GnafAddress {
     ///
     /// Always sent by the API.
     pub country: Option<super::Country>,
-    /// 3 letter country code (ISO 3166-1)
+    /// 3-letter country code (ISO 3166-1)
     ///
     ///
     /// Sent values: `"AUS"`, `"CCK"`, `"CXR"`, `"NFK"`.
     ///
     /// Always sent by the API.
     pub country_iso: Option<super::CountryIso>,
-    /// 2 letter country code (ISO 3166-1)
+    /// 2-letter country code (ISO 3166-1)
     ///
     ///
     /// Sent values: `"AU"`, `"CC"`, `"CX"`, `"NF"`.
@@ -49,7 +49,7 @@ pub struct GnafAddress {
     ///
     /// Always sent by the API.
     pub line_2: Option<String>,
-    /// Language represented by 2 letter ISO Code (639-1)
+    /// Language represented by 2-letter ISO Code (639-1)
     ///
     ///
     /// Always sent by the API.
@@ -77,7 +77,7 @@ pub struct GnafAddress {
     ///
     /// Always sent by the API.
     pub longitude: Option<crate::StringOrNumber>,
-    /// The Persistent Identifier is unique to the real world feature this record represents.
+    /// The Persistent Identifier is unique to the real-world feature this record represents.
     ///
     ///
     /// Always sent by the API.
@@ -199,7 +199,7 @@ pub struct GnafAddress {
     ///
     /// Always sent by the API.
     pub private_street: Option<String>,
-    /// Generic parcel id field derived from the Geoscape Australia's Cadastre parcel where available.
+    /// Generic parcel id field derived from Geoscape Australia's Cadastre parcel where available.
     ///
     ///
     /// Always sent by the API.
@@ -216,7 +216,7 @@ pub struct GnafAddress {
     ///
     /// Always sent by the API.
     pub primary_secondary: Option<String>,
-    /// Comma separated alias types for this address (e.g. "Synonym"), one per alias record.
+    /// Comma-separated alias types for this address (e.g. "Synonym"), one per alias record.
     ///
     ///
     /// Always sent by the API.
@@ -255,49 +255,49 @@ pub struct GnafAddress {
     ///
     /// Always sent by the API.
     pub address_site_name: Option<String>,
-    /// Comma separated identifiers relating to each geocoded site (e.g. "Transformer 75658"), one per site geocode record.
+    /// Comma-separated identifiers relating to each geocoded site (e.g. "Transformer 75658"), one per site geocode record.
     ///
     ///
     /// Always sent by the API.
     pub geocode_site_name: Option<String>,
-    /// Comma separated abbreviations for each site geocode feature (e.g. "PRCL") (SAWG 7.4.1), one per site geocode record.
+    /// Comma-separated abbreviations for each site geocode feature (e.g. "PRCL") (SAWG 7.4.1), one per site geocode record.
     ///
     ///
     /// Always sent by the API.
     pub site_geocode_type_code: Option<String>,
-    /// Comma separated spatial precision of each site geocode, expressed as a number in the range 1 (unique identification of feature) to 6 (feature associated to region i.e. postcode).
+    /// Comma-separated spatial precision of each site geocode, expressed as a number in the range 1 (unique identification of feature) to 6 (feature associated to region i.e. postcode).
     ///
     ///
     /// Always sent by the API.
     pub reliability_code: Option<String>,
-    /// Comma separated measurements (metres) of each site geocode from other geocodes associated with the same address persistent identifier.
+    /// Comma-separated measurements (metres) of each site geocode from other geocodes associated with the same address persistent identifier.
     ///
     ///
     /// Always sent by the API.
     pub site_boundary_extent: Option<String>,
-    /// Comma separated planimetric accuracy of each site geocode.
+    /// Comma-separated planimetric accuracy of each site geocode.
     ///
     ///
     /// Always sent by the API.
     pub site_planimetric_accuracy: Option<String>,
-    /// Comma separated elevation of each site geocode. This field is not currently populated.
+    /// Comma-separated elevation of each site geocode. This field is not currently populated.
     ///
     ///
     /// Always sent by the API.
     pub elevation: Option<String>,
-    /// Comma separated longitude of each site geocode (GDA2020).
+    /// Comma-separated longitude of each site geocode (GDA2020).
     ///
     ///
     /// Always sent by the API.
     pub site_longitude: Option<String>,
-    /// Comma separated latitude of each site geocode (GDA2020).
+    /// Comma-separated latitude of each site geocode (GDA2020).
     ///
     ///
     /// Always sent by the API.
     pub site_latitude: Option<String>,
     /// Always sent by the API.
     pub geocode_type_priority_order: Option<crate::StringOrNumber>,
-    /// Comma separated priority order of each site geocode type, 1 (most precise) to 29 (least precise), one per site geocode record.
+    /// Comma-separated priority order of each site geocode type, 1 (most precise) to 29 (least precise), one per site geocode record.
     ///
     ///
     /// Always sent by the API.
@@ -319,17 +319,17 @@ pub struct GnafAddress {
     pub locality_class_code: Option<String>,
     /// Always sent by the API.
     pub locality_gnaf_reliability_code: Option<crate::StringOrNumber>,
-    /// Comma separated alias names for the locality or suburb.
+    /// Comma-separated alias names for the locality or suburb.
     ///
     ///
     /// Always sent by the API.
     pub locality_alias_name: Option<String>,
-    /// Comma separated postcodes, one per locality alias.
+    /// Comma-separated postcodes, one per locality alias.
     ///
     ///
     /// Always sent by the API.
     pub locality_alias_postcode: Option<String>,
-    /// Comma separated alias type codes, one per locality alias.
+    /// Comma-separated alias type codes, one per locality alias.
     ///
     ///
     /// Always sent by the API.
@@ -350,7 +350,7 @@ pub struct GnafAddress {
     ///
     /// Always sent by the API.
     pub mb_2021_code: Option<String>,
-    /// Comma separated join type codes, one per primary/secondary link on this address. Each is 1 OR 2 when the root address:-
+    /// Comma-separated join type codes, one per primary/secondary link on this address. Each is 1 OR 2 when the root address:-
     ///
     /// Code 1: Automatically generated when the primary and secondary addresses share the same street number, street name (and type) and locality name components.
     ///
@@ -393,22 +393,22 @@ pub struct GnafAddress {
     pub gnaf_street_confidence: Option<crate::StringOrNumber>,
     /// Always sent by the API.
     pub street_locality_gnaf_reliability_code: Option<crate::StringOrNumber>,
-    /// Comma separated street alias names. e.g. "Poplar".
+    /// Comma-separated street alias names. e.g. "Poplar".
     ///
     ///
     /// Always sent by the API.
     pub street_locality_alias_street_name: Option<String>,
-    /// Comma separated street type codes, one per street alias. e.g. "Place".
+    /// Comma-separated street type codes, one per street alias. e.g. "Place".
     ///
     ///
     /// Always sent by the API.
     pub street_locality_alias_street_type_code: Option<String>,
-    /// Comma separated street suffix codes, one per street alias. e.g. "West".
+    /// Comma-separated street suffix codes, one per street alias. e.g. "West".
     ///
     ///
     /// Always sent by the API.
     pub street_locality_alias_street_suffix_code: Option<String>,
-    /// Comma separated alias type codes, one per street alias.
+    /// Comma-separated alias type codes, one per street alias.
     ///
     ///
     /// Always sent by the API.
@@ -426,7 +426,7 @@ pub struct GnafAddress {
     ///
     /// Always sent by the API.
     pub street_type_name: Option<String>,
-    /// Comma separated abbreviations of the street type, one per street alias. e.g. "St".
+    /// Comma-separated abbreviations of the street type, one per street alias. e.g. "St".
     ///
     ///
     /// Always sent by the API.

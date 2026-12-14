@@ -4,6 +4,8 @@
 #[derive(Debug, Clone, Default, PartialEq)]
 #[non_exhaustive]
 pub struct PhoneNumber {
+    /// `true`: the number is a valid phone number, described by the other fields
+    ///
     /// Always sent by the API.
     pub valid: Option<bool>,
     /// Phone number formatted to local standard
@@ -14,11 +16,11 @@ pub struct PhoneNumber {
     ///
     /// Always sent by the API.
     pub international_format: Option<String>,
-    /// Country code in 3 letter ISO format
+    /// Country code in 3-letter ISO format
     ///
     /// Always sent by the API.
     pub iso_country: Option<String>,
-    /// Country code in 2 letter ISO format
+    /// Country code in 2-letter ISO format
     ///
     /// Always sent by the API.
     pub iso_country_2: Option<String>,

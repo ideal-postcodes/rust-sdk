@@ -19,7 +19,7 @@ pub struct PlaceSuggestion {
     ///
     /// Always sent by the API.
     pub descriptive_name: Option<String>,
-    /// 3 letter country code (ISO 3166-1)
+    /// 3-letter country code (ISO 3166-1)
     ///
     ///
     /// Always sent by the API.

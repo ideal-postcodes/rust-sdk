@@ -49,7 +49,7 @@ pub struct ApiKeyDetails {
     ///
     /// Always sent by the API.
     pub datasets: Option<super::ApiKeyDatasets>,
-    /// Automated topup status
+    /// Automated top-up status
     ///
     /// Always sent by the API.
     pub automated_topups: Option<super::ApiKeyAutomatedTopup>,

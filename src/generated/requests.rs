@@ -35,9 +35,9 @@ impl Postcodes {
 
     /// **Restrict Result Fields**
     ///
-    /// Comma separated whitelist of address elements to return.
+    /// Comma-separated list of the address elements to return.
     ///
-    /// E.g. `filter=line_1,line_2,line_3` returns only the `line_1`, `line_2` and `line_3` address elements in your response.
+    /// For example, `line_1,line_2,line_3` returns only the `line_1`, `line_2` and `line_3` address elements in your response.
     pub fn filter(mut self, value: impl Into<String>) -> Self {
         self.filter = Some(value.into());
         self
@@ -55,11 +55,9 @@ impl Postcodes {
 
     /// **Tags**
     ///
-    /// A comma separated list of tags to query over.
+    /// A comma-separated list of tags to record against the lookups this request charges, such as the page or form it came from.
     ///
-    /// Useful if you want to specify the circumstances in which the request was made.
-    ///
-    /// If you specify multiple tags, the response comprises only requests that satisfy all of them. Searching `"foo,bar"` queries only requests tagged both `"foo"` and `"bar"`.
+    /// They appear in key logs, and key usage can be filtered by them.
     pub fn tags(mut self, value: impl Into<String>) -> Self {
         self.tags = Some(value.into());
         self
@@ -547,6 +545,7 @@ pub struct UpdateKeyDetailsDatasets {
     nip: Option<bool>,
     gbrcleanse: Option<bool>,
     uspscleanse: Option<bool>,
+    serp: Option<bool>,
 }
 
 impl UpdateKeyDetailsDatasets {
@@ -753,6 +752,12 @@ impl UpdateKeyDetailsDatasets {
         self
     }
 
+    /// Canada: address validation against Canada Post data
+    pub fn serp(mut self, value: bool) -> Self {
+        self.serp = Some(value);
+        self
+    }
+
     pub(crate) fn into_json(self) -> serde_json::Value {
         let mut body = serde_json::Map::new();
         if let Some(value) = self.pafa {
@@ -854,6 +859,9 @@ impl UpdateKeyDetailsDatasets {
         if let Some(value) = self.uspscleanse {
             body.insert("uspscleanse".to_owned(), serde_json::Value::from(value));
         }
+        if let Some(value) = self.serp {
+            body.insert("serp".to_owned(), serde_json::Value::from(value));
+        }
         serde_json::Value::Object(body)
     }
 }
@@ -895,7 +903,7 @@ impl KeyUsage {
 
     /// **End Timestamp**
     ///
-    /// An end date/time in the form of a UNIX Timestamp in milliseconds. E.g.  `1418556477882`
+    /// An end date/time in the form of a UNIX Timestamp in milliseconds. E.g. `1418556477882`
     pub fn end(mut self, value: i64) -> Self {
         self.end = Some(value);
         self
@@ -903,11 +911,7 @@ impl KeyUsage {
 
     /// **Tags**
     ///
-    /// A comma separated list of tags to query over.
-    ///
-    /// Useful if you want to specify the circumstances in which the request was made.
-    ///
-    /// If you specify multiple tags, the response comprises only requests that satisfy all of them. Searching `"foo,bar"` queries only requests tagged both `"foo"` and `"bar"`.
+    /// A comma-separated list of tags. Counts only lookups that were recorded with every tag listed, so `checkout,mobile` counts lookups tagged both `checkout` and `mobile`.
     pub fn tags(mut self, value: impl Into<String>) -> Self {
         self.tags = Some(value.into());
         self
@@ -982,7 +986,7 @@ impl KeyLogs {
 
     /// **End Timestamp**
     ///
-    /// An end date/time in the form of a UNIX Timestamp in milliseconds. E.g.  `1418556477882`
+    /// An end date/time in the form of a UNIX Timestamp in milliseconds. E.g. `1418556477882`
     pub fn end(mut self, value: i64) -> Self {
         self.end = Some(value);
         self
@@ -1052,11 +1056,9 @@ impl AddressCleanse {
 
     /// **Tags**
     ///
-    /// A comma separated list of tags to query over.
+    /// A comma-separated list of tags to record against the lookups this request charges, such as the page or form it came from.
     ///
-    /// Useful if you want to specify the circumstances in which the request was made.
-    ///
-    /// If you specify multiple tags, the response comprises only requests that satisfy all of them. Searching `"foo,bar"` queries only requests tagged both `"foo"` and `"bar"`.
+    /// They appear in key logs, and key usage can be filtered by them.
     pub fn tags(mut self, value: impl Into<String>) -> Self {
         self.tags = Some(value.into());
         self
@@ -1286,7 +1288,7 @@ impl FindAddress {
     ///
     /// Restrict search to a geospatial box determined by the "top-left" and "bottom-right" geolocations.
     ///
-    /// Supply 4 comma separated values ordered `top_left_lon,top_left_lat,bottom_right_lon,bottom_right_lat`. The top-left longitude must be less than the bottom-right longitude, and the top-left latitude greater than the bottom-right latitude. A box which fails either check is ignored.
+    /// Supply 4 comma-separated values ordered `top_left_lon,top_left_lat,bottom_right_lon,bottom_right_lat`. The top-left longitude must be less than the bottom-right longitude, and the top-left latitude greater than the bottom-right latitude. A box which fails either check is ignored.
     ///
     /// Only one geospatial box can be provided.
     pub fn r#box(mut self, value: impl Into<String>) -> Self {
@@ -1340,7 +1342,7 @@ impl FindAddress {
 
     /// **Filter by UPRN**
     ///
-    /// Does not accept comma separated terms. Only a single term is permitted.
+    /// Does not accept comma-separated terms. Only a single term is permitted.
     pub fn uprn(mut self, value: i64) -> Self {
         self.uprn = Some(value);
         self
@@ -1432,7 +1434,7 @@ impl FindAddress {
 
     /// **Filter by postal code**
     ///
-    /// Restrict results to addresses with a matching full postal code. Case, spaces and hyphens are ignored. For US addresses the full postal code is the nine digit ZIP+4 (`941021234`); filter on `postal_code_3` for a five digit ZIP.
+    /// Restrict results to addresses with a matching full postal code. Case, spaces and hyphens are ignored. For US addresses the full postal code is the nine-digit ZIP+4 (`941021234`); filter on `postal_code_3` for a five-digit ZIP.
     pub fn postal_code(mut self, value: impl Into<String>) -> Self {
         self.postal_code = Some(value.into());
         self
@@ -1440,7 +1442,7 @@ impl FindAddress {
 
     /// **Filter by postal code prefix**
     ///
-    /// Restrict results to addresses whose postal code starts with the given segment. For US addresses this is the three digit ZIP prefix (sectional center), e.g. `941` for San Francisco.
+    /// Restrict results to addresses whose postal code starts with the given segment. For US addresses this is the three-digit ZIP prefix (sectional center), e.g. `941` for San Francisco.
     pub fn postal_code_2(mut self, value: impl Into<String>) -> Self {
         self.postal_code_2 = Some(value.into());
         self
@@ -1448,7 +1450,7 @@ impl FindAddress {
 
     /// **Filter by short postal code**
     ///
-    /// Restrict results to addresses with a matching short postal code. For US addresses this is the five digit ZIP code.
+    /// Restrict results to addresses with a matching short postal code. For US addresses this is the five-digit ZIP code.
     pub fn postal_code_3(mut self, value: impl Into<String>) -> Self {
         self.postal_code_3 = Some(value.into());
         self
@@ -1472,7 +1474,7 @@ impl FindAddress {
 
     /// **Filter by state code**
     ///
-    /// Restrict results to addresses with a matching state or region code, e.g. the two letter USPS state abbreviation `CA`. Case is ignored.
+    /// Restrict results to addresses with a matching state or region code, e.g. the two-letter USPS state abbreviation `CA`. Case is ignored.
     pub fn state_code(mut self, value: impl Into<String>) -> Self {
         self.state_code = Some(value.into());
         self
@@ -1480,7 +1482,7 @@ impl FindAddress {
 
     /// **Bias by postal code**
     ///
-    /// Boost addresses with a matching full postal code (nine digit ZIP+4 for US addresses). Unmatched addresses still appear, ranked lower.
+    /// Boost addresses with a matching full postal code (nine-digit ZIP+4 for US addresses). Unmatched addresses still appear, ranked lower.
     pub fn bias_postal_code(mut self, value: impl Into<String>) -> Self {
         self.bias_postal_code = Some(value.into());
         self
@@ -1488,7 +1490,7 @@ impl FindAddress {
 
     /// **Bias by postal code prefix**
     ///
-    /// Boost addresses whose postal code starts with the given segment (three digit ZIP prefix for US addresses).
+    /// Boost addresses whose postal code starts with the given segment (three-digit ZIP prefix for US addresses).
     pub fn bias_postal_code_2(mut self, value: impl Into<String>) -> Self {
         self.bias_postal_code_2 = Some(value.into());
         self
@@ -1496,7 +1498,7 @@ impl FindAddress {
 
     /// **Bias by short postal code**
     ///
-    /// Boost addresses with a matching short postal code (five digit ZIP for US addresses).
+    /// Boost addresses with a matching short postal code (five-digit ZIP for US addresses).
     pub fn bias_postal_code_3(mut self, value: impl Into<String>) -> Self {
         self.bias_postal_code_3 = Some(value.into());
         self
@@ -1699,11 +1701,9 @@ impl ResolveAddress {
 
     /// **Tags**
     ///
-    /// A comma separated list of tags to query over.
+    /// A comma-separated list of tags to record against the lookups this request charges, such as the page or form it came from.
     ///
-    /// Useful if you want to specify the circumstances in which the request was made.
-    ///
-    /// If you specify multiple tags, the response comprises only requests that satisfy all of them. Searching `"foo,bar"` queries only requests tagged both `"foo"` and `"bar"`.
+    /// They appear in key logs, and key usage can be filtered by them.
     pub fn tags(mut self, value: impl Into<String>) -> Self {
         self.tags = Some(value.into());
         self
@@ -1842,9 +1842,9 @@ impl Addresses {
 
     /// **Restrict Result Fields**
     ///
-    /// Comma separated whitelist of address elements to return.
+    /// Comma-separated list of the address elements to return.
     ///
-    /// E.g. `filter=line_1,line_2,line_3` returns only the `line_1`, `line_2` and `line_3` address elements in your response.
+    /// For example, `line_1,line_2,line_3` returns only the `line_1`, `line_2` and `line_3` address elements in your response.
     pub fn filter(mut self, value: impl Into<String>) -> Self {
         self.filter = Some(value.into());
         self
@@ -1916,7 +1916,7 @@ impl Addresses {
 
     /// **Filter by UPRN**
     ///
-    /// Does not accept comma separated terms. Only a single term is permitted.
+    /// Does not accept comma-separated terms. Only a single term is permitted.
     pub fn uprn(mut self, value: i64) -> Self {
         self.uprn = Some(value);
         self
@@ -1952,7 +1952,7 @@ impl Addresses {
     ///
     /// Restrict search to a geospatial box determined by the "top-left" and "bottom-right" geolocations.
     ///
-    /// Supply 4 comma separated values ordered `top_left_lon,top_left_lat,bottom_right_lon,bottom_right_lat`. The top-left longitude must be less than the bottom-right longitude, and the top-left latitude greater than the bottom-right latitude. A box which fails either check is ignored.
+    /// Supply 4 comma-separated values ordered `top_left_lon,top_left_lat,bottom_right_lon,bottom_right_lat`. The top-left longitude must be less than the bottom-right longitude, and the top-left latitude greater than the bottom-right latitude. A box which fails either check is ignored.
     ///
     /// Only one geospatial box can be provided.
     pub fn r#box(mut self, value: impl Into<String>) -> Self {
@@ -2030,11 +2030,9 @@ impl Addresses {
 
     /// **Tags**
     ///
-    /// A comma separated list of tags to query over.
+    /// A comma-separated list of tags to record against the lookups this request charges, such as the page or form it came from.
     ///
-    /// Useful if you want to specify the circumstances in which the request was made.
-    ///
-    /// If you specify multiple tags, the response comprises only requests that satisfy all of them. Searching `"foo,bar"` queries only requests tagged both `"foo"` and `"bar"`.
+    /// They appear in key logs, and key usage can be filtered by them.
     pub fn tags(mut self, value: impl Into<String>) -> Self {
         self.tags = Some(value.into());
         self
@@ -2199,16 +2197,16 @@ impl FindPlace {
 
     /// **Filter by Country**
     ///
-    /// Filter by country ISO code. Uses 3 letter country code (ISO 3166-1) standard.
+    /// Filter by country ISO code. Uses 3-letter country code (ISO 3166-1) standard.
     ///
-    /// Filter by multiple countries with a comma separated list. E.g. `GBR,IRL`
+    /// Filter by multiple countries with a comma-separated list. E.g. `GBR,IRL`
     pub fn country_iso(mut self, value: impl Into<String>) -> Self {
         self.country_iso = Some(value.into());
         self
     }
 
     /// **Bias by country ISO code**
-    /// Boost addresses in the given country, as a 3 letter ISO 3166-1 code.
+    /// Boost addresses in the given country, as a 3-letter ISO 3166-1 code.
     /// Bias by multiple countries with a comma-separated list, e.g. `GBR,IRL`.
     pub fn bias_country_iso(mut self, value: impl Into<String>) -> Self {
         self.bias_country_iso = Some(value.into());
@@ -2287,11 +2285,9 @@ impl ResolvePlace {
 
     /// **Tags**
     ///
-    /// A comma separated list of tags to query over.
+    /// A comma-separated list of tags to record against the lookups this request charges, such as the page or form it came from.
     ///
-    /// Useful if you want to specify the circumstances in which the request was made.
-    ///
-    /// If you specify multiple tags, the response comprises only requests that satisfy all of them. Searching `"foo,bar"` queries only requests tagged both `"foo"` and `"bar"`.
+    /// They appear in key logs, and key usage can be filtered by them.
     pub fn tags(mut self, value: impl Into<String>) -> Self {
         self.tags = Some(value.into());
         self
@@ -2413,7 +2409,7 @@ impl CreateLicensee {
         }
     }
 
-    /// Licensee individual or organisation name
+    /// Licensee individual or company name
     pub fn name(mut self, value: impl Into<String>) -> Self {
         self.name = Some(value.into());
         self
@@ -2598,7 +2594,6 @@ impl DeleteLicensee {
 pub struct UpdateLicensee {
     key: String,
     licensee: String,
-    name: Option<String>,
     address: Option<String>,
     postcode: Option<String>,
     whitelist: Option<Vec<String>>,
@@ -2611,18 +2606,11 @@ impl UpdateLicensee {
         Self {
             key: key.into(),
             licensee: licensee.into(),
-            name: None,
             address: None,
             postcode: None,
             whitelist: None,
             daily: None,
         }
-    }
-
-    /// Licensee individual or organisation name
-    pub fn name(mut self, value: impl Into<String>) -> Self {
-        self.name = Some(value.into());
-        self
     }
 
     /// Licensee's first, second and third line address as well as post town concatenated by commas
@@ -2655,9 +2643,6 @@ impl UpdateLicensee {
 
     pub(crate) fn into_request(self) -> crate::runtime::Request {
         let mut body = serde_json::Map::new();
-        if let Some(value) = self.name {
-            body.insert("name".to_owned(), serde_json::Value::from(value));
-        }
         if let Some(value) = self.address {
             body.insert("address".to_owned(), serde_json::Value::from(value));
         }
@@ -2985,11 +2970,9 @@ impl EmailValidation {
 
     /// **Tags**
     ///
-    /// A comma separated list of tags to query over.
+    /// A comma-separated list of tags to record against the lookups this request charges, such as the page or form it came from.
     ///
-    /// Useful if you want to specify the circumstances in which the request was made.
-    ///
-    /// If you specify multiple tags, the response comprises only requests that satisfy all of them. Searching `"foo,bar"` queries only requests tagged both `"foo"` and `"bar"`.
+    /// They appear in key logs, and key usage can be filtered by them.
     pub fn tags(mut self, value: impl Into<String>) -> Self {
         self.tags = Some(value.into());
         self
@@ -3046,11 +3029,9 @@ impl PhoneNumberValidation {
 
     /// **Tags**
     ///
-    /// A comma separated list of tags to query over.
+    /// A comma-separated list of tags to record against the lookups this request charges, such as the page or form it came from.
     ///
-    /// Useful if you want to specify the circumstances in which the request was made.
-    ///
-    /// If you specify multiple tags, the response comprises only requests that satisfy all of them. Searching `"foo,bar"` queries only requests tagged both `"foo"` and `"bar"`.
+    /// They appear in key logs, and key usage can be filtered by them.
     pub fn tags(mut self, value: impl Into<String>) -> Self {
         self.tags = Some(value.into());
         self

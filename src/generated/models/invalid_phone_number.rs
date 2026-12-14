@@ -4,15 +4,17 @@
 #[derive(Debug, Clone, Default, PartialEq)]
 #[non_exhaustive]
 pub struct InvalidPhoneNumber {
+    /// `false`: the number cannot be parsed or is not a valid phone number. Every other field is null
+    ///
     /// Always sent by the API.
     pub valid: Option<bool>,
     /// Phone number formatted to local standard
     pub national_format: Option<serde_json::Value>,
     /// Phone number formatted to international standard
     pub international_format: Option<serde_json::Value>,
-    /// Country code in 3 letter ISO format
+    /// Country code in 3-letter ISO format
     pub iso_country: Option<serde_json::Value>,
-    /// Country code in 2 letter ISO format
+    /// Country code in 2-letter ISO format
     pub iso_country_2: Option<serde_json::Value>,
     /// Full country name
     pub country: Option<serde_json::Value>,

@@ -4,15 +4,15 @@
 #[derive(Debug, Clone, Default, PartialEq)]
 #[non_exhaustive]
 pub struct AvailableContext {
-    /// 3 letter ISO code
+    /// 3-letter ISO code
     ///
     /// Always sent by the API.
     pub iso_3: Option<String>,
-    /// 2 letter ISO code
+    /// 2-letter ISO code
     ///
     /// Always sent by the API.
     pub iso_2: Option<String>,
-    /// Country descriptor to show in Address Finder
+    /// Country descriptor to show in an address autocomplete widget
     ///
     ///
     /// Always sent by the API.

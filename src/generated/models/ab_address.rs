@@ -1,6 +1,6 @@
 // Generated from the OpenAPI spec. Do not edit.
 
-/// An address from Ordnance Survey's AddressBase Core, a flat cut of the approved addresses in Great Britain. Each record is one UPRN drawn from the local authority gazetteers: the National Land and Property Gazetteer for England and Wales, the One Scotland Address Gazetteer for Scotland. It carries the Royal Mail delivery point where one has been matched, property level coordinates, a classification (`classification_code`), the key identifiers (`uprn`, `parent_uprn`, `udprn`, `usrn`, `toid`), the contributing authority (`gss_code`), coordinate quality (`rpc`) and the change the latest supply applied (`change_code`). Ordnance Survey publishes around 35 million records and refreshes them weekly.
+/// An address from Ordnance Survey's AddressBase Core, a flat cut of the approved addresses in Great Britain. Each record is one UPRN drawn from the local authority gazetteers: the National Land and Property Gazetteer for England and Wales, the One Scotland Address Gazetteer for Scotland. It carries the Royal Mail delivery point where one has been matched, property-level coordinates, a classification (`classification_code`), the key identifiers (`uprn`, `parent_uprn`, `udprn`, `usrn`, `toid`), the contributing authority (`gss_code`), coordinate quality (`rpc`) and the change the latest supply applied (`change_code`). Ordnance Survey publishes around 35 million records and refreshes them weekly.
 ///
 /// How it differs from the neighbouring datasets:
 ///
@@ -14,7 +14,7 @@ pub struct AbAddress {
     ///
     /// Always sent by the API.
     pub id: Option<String>,
-    /// 3 letter country code (ISO 3166-1)
+    /// 3-letter country code (ISO 3166-1)
     ///
     ///
     /// Always sent by the API.
@@ -23,7 +23,7 @@ pub struct AbAddress {
     ///
     /// Always sent by the API.
     pub dataset: Option<String>,
-    /// Language represented by 2 letter ISO Code (639-1)
+    /// Language represented by 2-letter ISO Code (639-1)
     ///
     ///
     /// Always sent by the API.
@@ -92,7 +92,7 @@ pub struct AbAddress {
     ///
     /// Always sent by the API.
     pub street_name: Option<String>,
-    /// A locality defines an area or geographical identifier within a town, village or hamlet. Locality represents the lower level geographical area. The locality field should be used in conjunction with the town name and street description fields to uniquely identify geographic area where there may be more than one within an administrative area.
+    /// A locality defines an area or geographical identifier within a town, village or hamlet. Locality represents the lower level geographical area. The locality field should be used in conjunction with the town name and street description fields to uniquely identify a geographic area where there may be more than one within an administrative area.
     ///
     /// Always sent by the API.
     pub locality: Option<String>,
@@ -159,7 +159,7 @@ pub struct AbAddress {
     ///
     /// Always sent by the API.
     pub country: Option<String>,
-    /// Since postal, administrative or traditional counties may not apply to some addresses, the county field is designed to return whatever county data is available. Normally, the postal county is returned. If this is not present, the county field will fall back to the administrative county. If the administrative county is also not present, the county field will fall back to the traditional county. May be empty in cases where no administrative, postal or traditional county present.
+    /// Since postal, administrative or traditional counties may not apply to some addresses, the county field is designed to return whatever county data is available. Normally, the postal county is returned. If this is not present, the county field will fall back to the administrative county. If the administrative county is also not present, the county field will fall back to the traditional county. May be empty in cases where no administrative, postal or traditional county is present.
     ///
     /// Always sent by the API.
     pub county: Option<String>,

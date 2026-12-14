@@ -19,17 +19,17 @@ pub struct BanAddress {
     ///
     /// Always sent by the API.
     pub country: Option<String>,
-    /// 3 letter country code (ISO 3166-1)
+    /// 3-letter country code (ISO 3166-1)
     ///
     ///
     /// Always sent by the API.
     pub country_iso: Option<String>,
-    /// 2 letter country code (ISO 3166-1)
+    /// 2-letter country code (ISO 3166-1)
     ///
     ///
     /// Always sent by the API.
     pub country_iso_2: Option<String>,
-    /// Language represented by 2 letter ISO Code (639-1)
+    /// Language represented by 2-letter ISO Code (639-1)
     ///
     ///
     /// Always sent by the API.
@@ -41,7 +41,7 @@ pub struct BanAddress {
     ///
     /// Always sent by the API.
     pub address: Option<String>,
-    /// First address line (house number, suffix, and street name).
+    /// First address line (house number, suffix and street name).
     ///
     /// Can be `null` if not present.
     pub line_1: Option<String>,

@@ -50,6 +50,8 @@ pub enum NativeRecord {
     BanAddress(Box<super::BanAddress>),
     /// [`SwtAddress`](super::SwtAddress).
     SwtAddress(Box<super::SwtAddress>),
+    /// [`SerpAddress`](super::SerpAddress).
+    SerpAddress(Box<super::SerpAddress>),
     /// A value no variant describes, kept as sent.
     Raw(serde_json::Value),
 }
@@ -1339,6 +1341,31 @@ impl crate::runtime::Hydrate for NativeRecord {
                 crate::runtime::Object::from_map(m),
             )));
         }
+        if crate::runtime::matches(
+            &m,
+            &[("dataset", &[serde_json::Value::from("serp")][..])],
+            &[
+                "dataset",
+                "country",
+                "country_iso",
+                "country_iso_2",
+                "address_line",
+                "last_line",
+                "municipality",
+                "province_code",
+                "postal_code",
+                "civic_number",
+                "unit_number",
+                "street_name",
+                "street_type",
+                "street_direction",
+                "codes",
+            ],
+        ) {
+            return Ok(Self::SerpAddress(Box::new(
+                crate::runtime::Object::from_map(m),
+            )));
+        }
         Ok(Self::Raw(serde_json::Value::Object(m)))
     }
 
@@ -1376,6 +1403,7 @@ impl crate::runtime::Hydrate for NativeRecord {
             Self::BevAddress(x) => serde_json::Value::Object(crate::runtime::Object::to_map(&**x)),
             Self::BanAddress(x) => serde_json::Value::Object(crate::runtime::Object::to_map(&**x)),
             Self::SwtAddress(x) => serde_json::Value::Object(crate::runtime::Object::to_map(&**x)),
+            Self::SerpAddress(x) => serde_json::Value::Object(crate::runtime::Object::to_map(&**x)),
             Self::Raw(v) => v.clone(),
         }
     }

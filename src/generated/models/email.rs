@@ -4,6 +4,8 @@
 #[derive(Debug, Clone, Default, PartialEq)]
 #[non_exhaustive]
 pub struct Email {
+    /// `not_deliverable` when the address was found not to accept email, otherwise `deliverable`. Agrees with `deliverable`
+    ///
     /// Always sent by the API.
     pub result: Option<super::EmailResult>,
     /// Returns `true` if the email can be delivered
@@ -18,7 +20,7 @@ pub struct Email {
     ///
     /// Always sent by the API.
     pub free: Option<bool>,
-    /// Returns `true` if email address represents an organisational role like `admin`, `support`, `postmaster` etc
+    /// Returns `true` if the address belongs to a role rather than a person, such as `admin`, `support` or `postmaster`
     ///
     /// Always sent by the API.
     pub role: Option<bool>,

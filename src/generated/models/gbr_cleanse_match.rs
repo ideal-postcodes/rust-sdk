@@ -4,50 +4,56 @@
 #[derive(Debug, Clone, Default, PartialEq)]
 #[non_exhaustive]
 pub struct GbrCleanseMatch {
-    /// Originally submitted query
+    /// The address searched, which is your query with any `postcode`, `post_town` or `county` from the request appended
     ///
     /// Always sent by the API.
     pub query: Option<String>,
-    /// Nearest matching address
+    /// The nearest address. Weak or nonsense input still returns one, so check `confidence` and `fit` before using it
     ///
     /// Always sent by the API.
     pub r#match: Option<super::Address>,
-    /// The number of addresses we matched to the input. We return the closest match by default.
+    /// The number of candidate addresses the search considered, up to 10. Cleanse returns the closest one.
     ///
     ///
     /// Always sent by the API.
     pub count: Option<i64>,
-    /// A score represented as a number between 1 and 0. Fit compares the address elements present in your query against the matching address elements. It does not incorporate elements you have not presented in the score. Fit and `confidence` are usually equal. Base decisions on `confidence`.
+    /// The share of your input found in the matched address, from 0 to 1. Words the address does not explain lower it, so a wrong address scores a low fit. Elements you leave out do not lower it. Read it alongside `confidence`: a correct address given with little detail and a wrong address can have similar confidence, but the wrong one has the lower fit.
     ///
     ///
     /// Always sent by the API.
     pub fit: Option<f64>,
-    /// A confidence score represented as a number between 1 and 0. 1 indicates a full match. 0 indicates no complete matching elements.
+    /// The share of the matched address that your input confirms, from 0 to 1. Each incorrect, missing or misspelt element lowers it, so an input without a postcode or post town scores lower even when the address is right. It is also lowered when another address matches the input nearly as well. 0 means no element of the matched address appears in the input: the address is a guess, but it is still returned and still costs a lookup.
     ///
     ///
     /// Always sent by the API.
     pub confidence: Option<f64>,
-    /// Match indicator for the organisation
+    /// How closely the organisation of the matched address appears in the input. FULL: appears in the input in full. PARTIAL: appears with small differences, such as an abbreviation or a typo. INCORRECT: only a trace appears in the input. MISSING: does not appear in the input. NA: the matched address has no such element.
+    ///
     ///
     /// Always sent by the API.
     pub organisation_match: Option<super::OrganisationMatch>,
-    /// Match indicator for the premise
+    /// How closely the premise of the matched address appears in the input. FULL: appears in the input in full. PARTIAL: appears with small differences, such as an abbreviation or a typo. INCORRECT: only a trace appears in the input. MISSING: does not appear in the input. NA: the matched address has no such element.
+    ///
     ///
     /// Always sent by the API.
     pub premise_match: Option<super::PremiseMatch>,
-    /// Match indicator for the postcode
+    /// How closely the postcode of the matched address appears in the input. FULL: appears in the input in full. PARTIAL: appears with small differences, such as an abbreviation or a typo. INCORRECT: only a trace appears in the input. MISSING: does not appear in the input. NA: the matched address has no such element.
+    ///
     ///
     /// Always sent by the API.
     pub postcode_match: Option<super::PostcodeMatch>,
-    /// Match indicator for the street
+    /// How closely the street of the matched address appears in the input. FULL: appears in the input in full. PARTIAL: appears with small differences, such as an abbreviation or a typo. INCORRECT: only a trace appears in the input. MISSING: does not appear in the input. NA: the matched address has no such element.
+    ///
     ///
     /// Always sent by the API.
     pub thoroughfare_match: Option<super::ThoroughfareMatch>,
-    /// Match indicator for the locality
+    /// How closely the locality of the matched address appears in the input. FULL: appears in the input in full. PARTIAL: appears with small differences, such as an abbreviation or a typo. INCORRECT: only a trace appears in the input. MISSING: does not appear in the input. NA: the matched address has no such element.
+    ///
     ///
     /// Always sent by the API.
     pub locality_match: Option<super::LocalityMatch>,
-    /// Match indicator for the post_town
+    /// How closely the post town of the matched address appears in the input. FULL: appears in the input in full. PARTIAL: appears with small differences, such as an abbreviation or a typo. INCORRECT: only a trace appears in the input. MISSING: does not appear in the input. NA: the matched address has no such element.
+    ///
     ///
     /// Always sent by the API.
     pub post_town_match: Option<super::PostTownMatch>,

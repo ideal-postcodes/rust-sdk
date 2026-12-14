@@ -19,12 +19,12 @@ pub struct SdfiAddress {
     ///
     /// Always sent by the API.
     pub country: Option<String>,
-    /// 3 letter country code (ISO 3166-1)
+    /// 3-letter country code (ISO 3166-1)
     ///
     ///
     /// Always sent by the API.
     pub country_iso: Option<String>,
-    /// 2 letter country code (ISO 3166-1)
+    /// 2-letter country code (ISO 3166-1)
     ///
     ///
     /// Always sent by the API.
@@ -50,7 +50,7 @@ pub struct SdfiAddress {
     ///
     /// Always sent by the API.
     pub line_2: Option<String>,
-    /// Language represented by 2 letter ISO Code (639-1)
+    /// Language represented by 2-letter ISO Code (639-1)
     ///
     ///
     /// Always sent by the API.
@@ -131,7 +131,7 @@ pub struct SdfiAddress {
     ///
     /// Always sent by the API.
     pub nedlagt: Option<String>,
-    /// Four digit street identifier.
+    /// Four-digit street identifier.
     ///
     ///
     /// Always sent by the API.
@@ -283,7 +283,7 @@ pub struct SdfiAddress {
     ///
     /// Always sent by the API.
     pub ddkn_km10: Option<String>,
-    /// Four digit identifier of the municipality in which the address is located.
+    /// Four-digit identifier of the municipality in which the address is located.
     ///
     ///
     /// Always sent by the API.
@@ -303,7 +303,7 @@ pub struct SdfiAddress {
     ///
     /// Always sent by the API.
     pub landsdelsnavn: Option<String>,
-    /// Four digit identifier of the region in which the address is located.
+    /// Four-digit identifier of the region in which the address is located.
     ///
     ///
     /// Always sent by the API.
@@ -387,7 +387,7 @@ pub struct SdfiAddress {
     ///
     /// Always sent by the API.
     pub politikredsnavn: Option<String>,
-    /// Four digit identifier of the judicial district in which the address is located.
+    /// Four-digit identifier of the judicial district in which the address is located.
     ///
     ///
     /// Always sent by the API.

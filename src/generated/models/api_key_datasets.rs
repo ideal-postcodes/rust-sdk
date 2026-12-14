@@ -154,6 +154,10 @@ pub struct ApiKeyDatasets {
     ///
     /// Always sent by the API.
     pub uspscleanse: Option<bool>,
+    /// Canada: address validation against Canada Post data
+    ///
+    /// Always sent by the API.
+    pub serp: Option<bool>,
     /// Keys this type does not declare, and declared keys whose value had an unexpected type.
     pub extra: serde_json::Map<String, serde_json::Value>,
 }
@@ -199,6 +203,7 @@ impl crate::runtime::Object for ApiKeyDatasets {
             swt: crate::runtime::take(&mut m, "swt"),
             gbrcleanse: crate::runtime::take(&mut m, "gbrcleanse"),
             uspscleanse: crate::runtime::take(&mut m, "uspscleanse"),
+            serp: crate::runtime::take(&mut m, "serp"),
             extra: m,
         }
     }
@@ -243,6 +248,7 @@ impl crate::runtime::Object for ApiKeyDatasets {
         crate::runtime::put(&mut m, "swt", &self.swt);
         crate::runtime::put(&mut m, "gbrcleanse", &self.gbrcleanse);
         crate::runtime::put(&mut m, "uspscleanse", &self.uspscleanse);
+        crate::runtime::put(&mut m, "serp", &self.serp);
         m
     }
 }

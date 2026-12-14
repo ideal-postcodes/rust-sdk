@@ -12,12 +12,12 @@ pub struct EcafAddress {
     pub id: Option<String>,
     /// Always sent by the API.
     pub dataset: Option<String>,
-    /// 3 letter country code (ISO 3166-1)
+    /// 3-letter country code (ISO 3166-1)
     ///
     ///
     /// Always sent by the API.
     pub country_iso: Option<String>,
-    /// 2 letter country code (ISO 3166-1)
+    /// 2-letter country code (ISO 3166-1)
     ///
     ///
     /// Always sent by the API.
@@ -27,7 +27,7 @@ pub struct EcafAddress {
     ///
     /// Always sent by the API.
     pub country: Option<String>,
-    /// Language represented by 2 letter ISO Code (639-1)
+    /// Language represented by 2-letter ISO Code (639-1)
     ///
     ///
     /// Sent values: `"en"`, `"ga"`.
@@ -108,7 +108,7 @@ pub struct EcafAddress {
     pub primary_thoroughfare: Option<String>,
     /// It is never present without a primary thoroughfare. The primary thoroughfare is dependent on the secondary thoroughfare and appears before the secondary thoroughfare in any address.
     ///
-    /// Secondary thoroughfare are generally used to assist locating a primary thoroughfare.
+    /// Secondary thoroughfares are generally used to assist locating a primary thoroughfare.
     ///
     /// Always sent by the API.
     pub secondary_thoroughfare: Option<String>,
@@ -136,7 +136,7 @@ pub struct EcafAddress {
     ///
     /// The name of the post town associated with the premises for postal delivery purposes. This includes Dublin Postal Districts "Dublin 1" to "Dublin 24".
     ///
-    /// The post town is a significant element of the Postal Address, however it is not always populated in an address. The official post office guide, Eolaí an Phoist, describes post towns in the following manner:
+    /// The post town is a significant element of the Postal Address, but it is not always populated in an address. The official post office guide, Eolaí an Phoist, describes post towns in the following manner:
     ///
     /// "A provincial postal address may include the name of a town or village several miles distant, with which the addressee has little or no connection, and, in some places, especially if this residence happens to be near a county boundary, the name of the neighbouring county instead of the county in which he actually resides. The explanation is that the main mail despatches have to be sent for more detailed sub division to certain centres known as POST TOWNS, chosen because of their accessibility and convenience."
     ///
@@ -146,7 +146,7 @@ pub struct EcafAddress {
     ///
     /// Always sent by the API.
     pub post_county: Option<String>,
-    /// The seven character Eircode has an A65 F4E2 format. The Eircode is a mandatory address element. The last line of a Postal Address will contain the Eircode, displayed with a space. e.g. `A65 F4E2`.
+    /// The seven-character Eircode has an A65 F4E2 format. The Eircode is a mandatory address element. The last line of a Postal Address will contain the Eircode, displayed with a space. e.g. `A65 F4E2`.
     ///
     /// The Eircode is always the last line of a Postal Address generated within the state, e.g. if an address has four lines then the Eircode will be on its own on Address Line 5. For inbound international mail the country name IRELAND should be appended as the last line of the Postal Address.
     ///
@@ -172,7 +172,7 @@ pub struct EcafAddress {
     ///
     /// Always sent by the API.
     pub latitude: Option<crate::StringOrNumber>,
-    /// The unique identifier in the ECAF is the `ecaf_id`. This unique identifier allows each address in the ECAF to be uniquely identified. It can also be used as index once the data has been imported into a relational database. This is a numeric field that can store values from 0 to 2,147,483,647. It is represented as a number up to 10 digits long. All other fields in ECAF are alphanumeric.
+    /// The unique identifier in the ECAF is the `ecaf_id`. This unique identifier allows each address in the ECAF to be uniquely identified. It can also be used as an index once the data has been imported into a relational database. This is a numeric field that can store values from 0 to 2,147,483,647. It is represented as a number up to 10 digits long. All other fields in ECAF are alphanumeric.
     pub ecaf_id: Option<String>,
     /// Keys this type does not declare, and declared keys whose value had an unexpected type.
     pub extra: serde_json::Map<String, serde_json::Value>,

@@ -17,7 +17,7 @@ pub struct HereAddress {
     ///
     /// Always sent by the API.
     pub id: Option<String>,
-    /// Three character country code based on ISO Standard 3166.
+    /// Three-character country code based on ISO Standard 3166.
     ///
     /// Always sent by the API.
     pub country_iso: Option<String>,
@@ -82,7 +82,7 @@ pub struct HereAddress {
     pub latitude: Option<crate::StringOrNumber>,
     /// Always sent by the API.
     pub longitude: Option<crate::StringOrNumber>,
-    /// The full spelling of the street name, including Prefix, Base Name, Suffix, Street Type, and Direction on Sign.
+    /// The full spelling of the street name, including Prefix, Base Name, Suffix, Street Type and Direction on Sign.
     ///
     /// Can be empty string `""` if not present.
     ///
@@ -112,7 +112,7 @@ pub struct HereAddress {
     ///
     /// Always sent by the API.
     pub order8_name: Option<String>,
-    /// Identifies the lowest administrative level for a country. This level does not cover the entire country, (as opposed to the Order-8 Area level which does cover the entire country). This feature should be used in conjunction with Zone and Order-8 Area for destination selection. The Built-up Area polygon, as published in RDF_CARTO, can also be used for map display.
+    /// Identifies the lowest administrative level for a country. This level does not cover the entire country (as opposed to the Order-8 Area level which does cover the entire country). This feature should be used in conjunction with Zone and Order-8 Area for destination selection. The Built-up Area polygon, as published in RDF_CARTO, can also be used for map display.
     ///
     /// Can be empty string `""` if not present.
     ///

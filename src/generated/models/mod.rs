@@ -75,6 +75,7 @@ mod place_suggestion;
 mod postcode_response;
 mod resolve_place_response;
 mod sdfi_address;
+mod serp_address;
 mod swt_address;
 mod uk_address_suggestion;
 mod uk_address_suggestion_urls;
@@ -122,11 +123,11 @@ pub use ecaf_address::EcafAddress;
 pub use email::Email;
 pub use email_response::{EmailResponse, EmailResponseResult};
 pub use enums::{
-    BaseAlternateCode, BuildingUse, ChangeCode, CityStateNameFacilityCode, Country, CountryIso,
-    CountryIso2, Dataset, EmailResult, FeatureClass, GovernmentBuildingIndicator, HolidayHome,
-    LacsStatusIndicator, Language, LocalityMatch, NetworkType, OrgVacant, OrganisationMatch,
-    PostTownMatch, PostcodeMatch, PostcodeType, PremiseMatch, Provincie, RecordTypeCode, Script,
-    ThoroughfareMatch, UnderConstruction, Vacant, ZipClassificationCode,
+    BaseAlternateCode, BuildingUse, ChangeCode, CityStateNameFacilityCode, Codes, Country,
+    CountryIso, CountryIso2, Dataset, EmailResult, FeatureClass, GovernmentBuildingIndicator,
+    HolidayHome, LacsStatusIndicator, Language, LocalityMatch, NetworkType, OrgVacant,
+    OrganisationMatch, PostTownMatch, PostcodeMatch, PostcodeType, PremiseMatch, Provincie,
+    RecordTypeCode, Script, ThoroughfareMatch, UnderConstruction, Vacant, ZipClassificationCode,
 };
 pub use fodbosa_address::FodbosaAddress;
 pub use gbr_cleanse_match::GbrCleanseMatch;
@@ -161,6 +162,7 @@ pub use place_suggestion::PlaceSuggestion;
 pub use postcode_response::PostcodeResponse;
 pub use resolve_place_response::ResolvePlaceResponse;
 pub use sdfi_address::SdfiAddress;
+pub use serp_address::SerpAddress;
 pub use swt_address::SwtAddress;
 pub use uk_address_suggestion::UkAddressSuggestion;
 pub use uk_address_suggestion_urls::UkAddressSuggestionUrls;

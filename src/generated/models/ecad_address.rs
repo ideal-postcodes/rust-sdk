@@ -12,12 +12,12 @@ pub struct EcadAddress {
     pub id: Option<String>,
     /// Always sent by the API.
     pub dataset: Option<String>,
-    /// 3 letter country code (ISO 3166-1)
+    /// 3-letter country code (ISO 3166-1)
     ///
     ///
     /// Always sent by the API.
     pub country_iso: Option<String>,
-    /// 2 letter country code (ISO 3166-1)
+    /// 2-letter country code (ISO 3166-1)
     ///
     ///
     /// Always sent by the API.
@@ -27,7 +27,7 @@ pub struct EcadAddress {
     ///
     /// Always sent by the API.
     pub country: Option<String>,
-    /// Language represented by 2 letter ISO Code (639-1)
+    /// Language represented by 2-letter ISO Code (639-1)
     ///
     ///
     /// Sent values: `"en"`, `"ga"`.
@@ -108,7 +108,7 @@ pub struct EcadAddress {
     pub primary_thoroughfare: Option<String>,
     /// It is never present without a primary thoroughfare. The primary thoroughfare is dependent on the secondary thoroughfare and appears before the secondary thoroughfare in any address.
     ///
-    /// Secondary thoroughfare are generally used to assist locating a primary thoroughfare.
+    /// Secondary thoroughfares are generally used to assist locating a primary thoroughfare.
     ///
     /// Always sent by the API.
     pub secondary_thoroughfare: Option<String>,
@@ -136,7 +136,7 @@ pub struct EcadAddress {
     ///
     /// The name of the post town associated with the premises for postal delivery purposes. This includes Dublin Postal Districts "Dublin 1" to "Dublin 24".
     ///
-    /// The post town is a significant element of the Postal Address, however it is not always populated in an address. The official post office guide, Eolaí an Phoist, describes post towns in the following manner:
+    /// The post town is a significant element of the Postal Address, but it is not always populated in an address. The official post office guide, Eolaí an Phoist, describes post towns in the following manner:
     ///
     /// "A provincial postal address may include the name of a town or village several miles distant, with which the addressee has little or no connection, and, in some places, especially if this residence happens to be near a county boundary, the name of the neighbouring county instead of the county in which he actually resides. The explanation is that the main mail despatches have to be sent for more detailed sub division to certain centres known as POST TOWNS, chosen because of their accessibility and convenience."
     ///
@@ -146,7 +146,7 @@ pub struct EcadAddress {
     ///
     /// Always sent by the API.
     pub post_county: Option<String>,
-    /// The seven character Eircode has an A65 F4E2 format. The Eircode is a mandatory address element. The last line of a Postal Address will contain the Eircode, displayed with a space. e.g. `A65 F4E2`.
+    /// The seven-character Eircode has an A65 F4E2 format. The Eircode is a mandatory address element. The last line of a Postal Address will contain the Eircode, displayed with a space. e.g. `A65 F4E2`.
     ///
     /// The Eircode is always the last line of a Postal Address generated within the state, e.g. if an address has four lines then the Eircode will be on its own on Address Line 5. For inbound international mail the country name IRELAND should be appended as the last line of the Postal Address.
     ///
@@ -192,7 +192,7 @@ pub struct EcadAddress {
     pub secondary_locality_id: Option<String>,
     /// The name of the post town associated with the premises for postal delivery purposes. Returned in the language given by `language`, and mirrors `tertiary_locality` for this dataset.
     ///
-    /// The post town is a significant element of the Postal Address, however it is not always populated in an address. The official post office guide, Eolaí an Phoist, describes post towns in the following manner:
+    /// The post town is a significant element of the Postal Address, but it is not always populated in an address. The official post office guide, Eolaí an Phoist, describes post towns in the following manner:
     ///
     /// "A provincial postal address may include the name of a town or village several miles distant, with which the addressee has little or no connection, and, in some places, especially if this residence happens to be near a county boundary, the name of the neighbouring county instead of the county in which he actually resides. The explanation is that the main mail despatches have to be sent for more detailed sub division to certain centres known as post towns, chosen because of their accessibility and convenience."
     pub post_town: Option<String>,
@@ -214,11 +214,11 @@ pub struct EcadAddress {
     ///
     /// Returns `true` if address is in a Gaeltacht area and `false` if not.
     pub gaeltacht: Option<bool>,
-    /// Addresses points can assume one of the following values:
+    /// Address points can assume one of the following values:
     ///
-    /// - Residential Address Point. This type of address point has one residential addresses associated with it.
-    /// - Non-Residential Address Point. This type of address point has one or more non-residential address (business, club or other organisation) associated with it.
-    /// - Mixed Address Point. This is a special case where the residential and non residential addresses in the building are essentially the same address. The typical example is a farm house on an active farm. It is important to note that this is a special case. In general a building with both residential and non-residential addresses (e.g. an apartment over a shop) will receive two address points, one commercial and one residential, and hence two Eircodes.
+    /// - Residential Address Point. This type of address point has one residential address associated with it.
+    /// - Non-Residential Address Point. This type of address point has one or more non-residential addresses (business, club or other organisation) associated with it.
+    /// - Mixed Address Point. This is a special case where the residential and non-residential addresses in the building are essentially the same address. The typical example is a farmhouse on an active farm. It is important to note that this is a special case. In general a building with both residential and non-residential addresses (e.g. an apartment over a shop) will receive two address points, one commercial and one residential, and hence two Eircodes.
     ///
     /// Buildings can contain multiple address points of type Residential and/or Non-Residential.
     pub address_type: Option<String>,
@@ -228,14 +228,14 @@ pub struct EcadAddress {
     /// - Multi Occupancy Residential Building. This type of building contains multiple residential addresses.
     /// - Single Occupancy Non-Residential Building. This type of building contains one non-residential address (business, club or other organisation).
     /// - Multi Occupancy Non-Residential Building. This type of building contains multiple non-residential addresses (business, club or other organisation).
-    /// - Multi Occupancy Mixed Use Building. This type of building contains multiple residential and non- residential addresses.
+    /// - Multi Occupancy Mixed Use Building. This type of building contains multiple residential and non-residential addresses.
     ///
-    /// Buildings can also have a more specific address types such as a Hospital, School, Shopping Centre, etc.
+    /// Buildings can also have a more specific address type such as a Hospital, School, Shopping Centre, etc.
     pub building_address_type: Option<String>,
     /// The building group type can be:
     ///
     /// - Residential Building Group. This type of building group contains buildings with residential addresses only.
-    /// - Non-Residential Building Group This type of building group contains buildings with non-residential addresses (business, club or other organisation) only.
+    /// - Non-Residential Building Group. This type of building group contains buildings with non-residential addresses (business, club or other organisation) only.
     /// - Mixed Building Group. This type of building group contains buildings with residential and non-residential addresses. Can also have a more specific address type such as a Hospital, School, Shopping Centre, etc.
     ///
     /// Building groups can also have a more specific address type such as a Hospital, School, Shopping Centre, etc.

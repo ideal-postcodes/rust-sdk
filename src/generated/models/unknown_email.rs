@@ -4,6 +4,8 @@
 #[derive(Debug, Clone, Default, PartialEq)]
 #[non_exhaustive]
 pub struct UnknownEmail {
+    /// `unknown`: the address could not be checked. Every other field is null and `suggestions` is empty
+    ///
     /// Always sent by the API.
     pub result: Option<String>,
     /// Deliverability is not known

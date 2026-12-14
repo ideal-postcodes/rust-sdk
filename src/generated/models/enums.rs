@@ -208,6 +208,59 @@ impl std::fmt::Display for CityStateNameFacilityCode {
 
 crate::runtime::open_enum!(CityStateNameFacilityCode);
 
+/// A value of `codes`. Values this version does not know are kept in `Other`.
+#[derive(Debug, Clone, PartialEq, Eq, Hash)]
+#[non_exhaustive]
+pub enum Codes {
+    /// "municipality_changed"
+    MunicipalityChanged,
+    /// "postal_code_assigned"
+    PostalCodeAssigned,
+    /// "postal_code_corrected"
+    PostalCodeCorrected,
+    /// "province_changed"
+    ProvinceChanged,
+    /// "street_corrected"
+    StreetCorrected,
+    /// A value this version does not know, kept as sent. Never holds a value a named variant covers.
+    Other(String),
+}
+
+impl Codes {
+    /// The value as the API sends it.
+    pub fn as_str(&self) -> &str {
+        match self {
+            Self::MunicipalityChanged => "municipality_changed",
+            Self::PostalCodeAssigned => "postal_code_assigned",
+            Self::PostalCodeCorrected => "postal_code_corrected",
+            Self::ProvinceChanged => "province_changed",
+            Self::StreetCorrected => "street_corrected",
+            Self::Other(value) => value,
+        }
+    }
+}
+
+impl From<&str> for Codes {
+    fn from(value: &str) -> Self {
+        match value {
+            "municipality_changed" => Self::MunicipalityChanged,
+            "postal_code_assigned" => Self::PostalCodeAssigned,
+            "postal_code_corrected" => Self::PostalCodeCorrected,
+            "province_changed" => Self::ProvinceChanged,
+            "street_corrected" => Self::StreetCorrected,
+            other => Self::Other(other.to_owned()),
+        }
+    }
+}
+
+impl std::fmt::Display for Codes {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str(self.as_str())
+    }
+}
+
+crate::runtime::open_enum!(Codes);
+
 /// A value of `country`. Values this version does not know are kept in `Other`.
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 #[non_exhaustive]
@@ -3311,6 +3364,8 @@ pub enum Dataset {
     Pafw,
     /// "sdfi"
     Sdfi,
+    /// "serp"
+    Serp,
     /// "swt"
     Swt,
     /// "upujp"
@@ -3355,6 +3410,7 @@ impl Dataset {
             Self::Pafa => "pafa",
             Self::Pafw => "pafw",
             Self::Sdfi => "sdfi",
+            Self::Serp => "serp",
             Self::Swt => "swt",
             Self::Upujp => "upujp",
             Self::Usps => "usps",
@@ -3396,6 +3452,7 @@ impl From<&str> for Dataset {
             "pafa" => Self::Pafa,
             "pafw" => Self::Pafw,
             "sdfi" => Self::Sdfi,
+            "serp" => Self::Serp,
             "swt" => Self::Swt,
             "upujp" => Self::Upujp,
             "usps" => Self::Usps,

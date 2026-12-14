@@ -30,7 +30,7 @@ pub struct GeonamesPlace {
     ///
     /// Always sent by the API.
     pub alternatenames: Option<Vec<String>>,
-    /// Language represented by 2 letter ISO Code (639-1)
+    /// Language represented by 2-letter ISO Code (639-1)
     ///
     ///
     /// Always sent by the API.
@@ -51,7 +51,7 @@ pub struct GeonamesPlace {
     ///
     /// Always sent by the API.
     pub longitude: Option<crate::StringOrNumber>,
-    /// GeoNames single letter feature class (<http://www.geonames.org/export/codes.html>). Only two are indexed
+    /// GeoNames single-letter feature class (<http://www.geonames.org/export/codes.html>). Only two are indexed
     ///
     ///   - `A` Country, state, region
     ///   - `P` City, village
@@ -62,11 +62,11 @@ pub struct GeonamesPlace {
     ///
     /// Always sent by the API.
     pub feature_code: Option<String>,
-    /// 2 letter ISO country code. Empty string if not available
+    /// 2-letter ISO country code. Empty string if not available
     ///
     /// Always sent by the API.
     pub country_code: Option<String>,
-    /// 3 letter ISO country code derived from `country_code`. Empty string if the country cannot be resolved
+    /// 3-letter ISO country code derived from `country_code`. Empty string if the country cannot be resolved
     ///
     /// Always sent by the API.
     pub country_iso: Option<String>,
@@ -102,7 +102,7 @@ pub struct GeonamesPlace {
     ///
     /// Always sent by the API.
     pub admin4_code: Option<String>,
-    /// Population at place. Represented as a string as it can be larger than a 32 bit integer
+    /// Population at place. Represented as a string as it can be larger than a 32-bit integer
     ///
     /// Always sent by the API.
     pub population: Option<String>,

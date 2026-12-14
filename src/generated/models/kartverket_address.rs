@@ -19,14 +19,14 @@ pub struct KartverketAddress {
     ///
     /// Always sent by the API.
     pub country: Option<super::Country>,
-    /// 3 letter country code (ISO 3166-1)
+    /// 3-letter country code (ISO 3166-1)
     ///
     ///
     /// Sent values: `"NOR"`, `"SJM"`.
     ///
     /// Always sent by the API.
     pub country_iso: Option<super::CountryIso>,
-    /// 2 letter country code (ISO 3166-1)
+    /// 2-letter country code (ISO 3166-1)
     ///
     ///
     /// Sent values: `"NO"`, `"SJ"`.
@@ -47,7 +47,7 @@ pub struct KartverketAddress {
     ///
     /// Always sent by the API.
     pub line_2: Option<String>,
-    /// Language represented by 2 letter ISO Code (639-1)
+    /// Language represented by 2-letter ISO Code (639-1)
     ///
     ///
     /// Always sent by the API.
@@ -226,7 +226,7 @@ pub struct KartverketAddress {
     ///
     /// Always sent by the API.
     pub grunnkretsnavn: Option<String>,
-    /// Unique 8 digit identifier of a parish.
+    /// Unique 8-digit identifier of a parish.
     ///
     /// Can be empty string `""` if not present.
     ///
@@ -247,7 +247,7 @@ pub struct KartverketAddress {
     ///
     /// Always sent by the API.
     pub organisasjonsnummer: Option<String>,
-    /// 4 digit code for tettsted (urban settlement).
+    /// 4-digit code for tettsted (urban settlement).
     ///
     /// Can be empty string `""` if not present.
     ///
